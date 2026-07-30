@@ -1,0 +1,3 @@
+import type {MetadataRoute} from 'next'; import {db} from '@/lib/db';
+export const dynamic = 'force-dynamic';
+export default async function sitemap():Promise<MetadataRoute.Sitemap>{const base=process.env.NEXT_PUBLIC_SITE_URL??'http://localhost:3000',products=await db.product.findMany({where:{visible:true},select:{slug:true,updatedAt:true}}),locales=['kk','ru','en'];return [...locales.flatMap(l=>['','/catalog','/about','/contacts'].map(p=>({url:`${base}/${l}${p}`,lastModified:new Date(),changeFrequency:'weekly' as const,priority:p===''?1:.7}))),...products.flatMap(p=>locales.map(l=>({url:`${base}/${l}/product/${p.slug}`,lastModified:p.updatedAt,changeFrequency:'weekly' as const,priority:.8})))]}

@@ -1,0 +1,1 @@
+export default function Settings(){return <><h1 className="text-3xl font-semibold">Website settings</h1><div className="mt-8 max-w-2xl rounded-3xl bg-white p-7 shadow-soft"><p className="text-slate-500">Company contact settings are stored in the Settings table and can be connected to your CMS workflow. Environment variables configure secure URLs and WhatsApp number.</p></div></>}

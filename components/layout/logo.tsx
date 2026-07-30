@@ -1,0 +1,2 @@
+import Link from 'next/link';
+export function Logo({locale='ru'}:{locale?:string}){return <Link href={`/${locale}`} className="group flex items-center gap-2.5" aria-label="TechParts"><svg width="37" height="37" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#172033"/><path d="M9 12h22v5H22v14h-5V17H9v-5Z" fill="#AFC8F4"/><circle cx="28" cy="27" r="3" fill="white"/></svg><span className="text-lg font-semibold tracking-tight">Tech<span className="text-brand">Parts</span></span></Link>}

@@ -1,0 +1,1 @@
+export function whatsappOrder(name:string, code:string, url:string) { const text=`Hello!\n\nI want to order this product:\n\nProduct name: ${name}\nProduct code: ${code}\nLink: ${url}`; return `https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP ?? '77011234567'}?text=${encodeURIComponent(text)}`; }

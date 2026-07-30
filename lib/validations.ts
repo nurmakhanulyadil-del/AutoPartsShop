@@ -1,0 +1,2 @@
+import {z} from 'zod';
+export const productSchema = z.object({name:z.string().min(2).max(160),slug:z.string().regex(/^[a-z0-9-]+$/),description:z.string().min(10),price:z.coerce.number().nonnegative(),stock:z.coerce.number().int().nonnegative(),categoryId:z.string().cuid(),brand:z.string().max(80).optional(),partNumber:z.string().max(80).optional(),compatibility:z.string().max(600).optional(),featured:z.boolean().default(false),visible:z.boolean().default(true)});
