@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { db } from "@/lib/db";
 import { revalidatePath } from "next/cache";
 
@@ -33,12 +34,12 @@ export default async function ProductsPage() {
           Товары
         </h1>
 
-        <a
-          href="/admin/products/new"
-          className="rounded bg-black px-5 py-2 text-white"
-        >
+        <Link
+                href="/admin/products/new"
+               className="rounded bg-black px-5 py-2 text-white"
+              >
           + Добавить товар
-        </a>
+       </Link>
       </div>
 
       <div className="overflow-x-auto">
